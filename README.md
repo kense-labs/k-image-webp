@@ -1,6 +1,6 @@
 # k-image-webp
 
-K1404 · 网页图片 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1404 · 网页图片 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K RIFF/WebP 容器与 VP8L/VP8X 头解析器，提取画布宽高、透明与动画标志，校验 RIFF 负载长度与 24 位尺寸边界。
 
@@ -11,7 +11,7 @@ K1404 · 网页图片 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import image_webp;`：
 
 ```sh
-k add kense-labs/k-image-webp --version "^0.1.0"
+k add kense-labs/k-image-webp --version "^0.1.1"
 k lock
 k audit
 ```
