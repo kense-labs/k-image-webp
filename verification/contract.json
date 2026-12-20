@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K RIFF/WebP 容器与 VP8L/VP8X 头解析器，提取画布宽高、透明与动画标志，校验 RIFF 负载长度与 24 位尺寸边界。",
+  "domain": "RIFF 魔数、块类型(VP8L/VP8X/非法)、尺寸与透明标志共 32 组 WebP 容器验证。",
+  "mutant": [
+    "    if riff_size + 8 > data.len {",
+    "    if riff_size + 8 > data.len + 16 {"
+  ]
+}
