@@ -1,7 +1,7 @@
 namespace image_webp;
 
 import std;
-import .internal.core;
+import .internal.image_webp_core;
 
 struct WebpInfo {
     ok:        bool = false,
@@ -23,25 +23,25 @@ fn webp_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn make_vp8x_fixture(width: i64, height: i64, alpha: bool, anim: bool, inflate_riff: bool) -> u8[>..] {
-    return core::make_vp8x(width, height, alpha, anim, inflate_riff);
+    return image_webp_core::make_vp8x(width, height, alpha, anim, inflate_riff);
 }
 
 fn decode_webp(data: const u8[:]) -> WebpInfo {
-    if data.len < 20 || !core::eq4(data, 0, 82, 73, 70, 70) || !core::eq4(data, 8, 87, 69, 66, 80) {
+    if data.len < 20 || !image_webp_core::eq4(data, 0, 82, 73, 70, 70) || !image_webp_core::eq4(data, 8, 87, 69, 66, 80) {
         return WebpInfo { ok: false, rc: 1, .. };
     }
-    let riff_size = core::u32_le(data, 4);
+    let riff_size = image_webp_core::u32_le(data, 4);
     if riff_size + 8 > data.len {
         return WebpInfo { ok: false, rc: 2, .. };
     }
-    if core::eq4(data, 12, 86, 80, 56, 88) {
-        let chunk_sz = core::u32_le(data, 16);
+    if image_webp_core::eq4(data, 12, 86, 80, 56, 88) {
+        let chunk_sz = image_webp_core::u32_le(data, 16);
         if chunk_sz < 10 || data.len < 30 {
             return WebpInfo { ok: false, rc: 2, .. };
         }
         let flags = data[20] as i64;
-        let w = core::u24_le(data, 24) + 1;
-        let h = core::u24_le(data, 27) + 1;
+        let w = image_webp_core::u24_le(data, 24) + 1;
+        let h = image_webp_core::u24_le(data, 27) + 1;
         if w <= 0 || h <= 0 || w > 16383 || h > 16383 {
             return WebpInfo { ok: false, rc: 4, .. };
         }

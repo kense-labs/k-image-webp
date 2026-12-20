@@ -1,4 +1,4 @@
-namespace core;
+namespace image_webp_core;
 
 import std;
 
