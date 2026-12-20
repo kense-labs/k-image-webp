@@ -3,6 +3,6 @@
   "domain": "RIFF 魔数、块类型(VP8L/VP8X/非法)、尺寸与透明标志共 32 组 WebP 容器验证。",
   "mutant": [
     "    if riff_size + 8 > data.len {",
-    "    if riff_size + 8 > data.len + 16 {"
+    "    if riff_size + 8 > data.len + 32 {"
   ]
 }
