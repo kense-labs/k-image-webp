@@ -13,7 +13,7 @@ struct WebpInfo {
     channels:  i64  = 0,
 }
 
-fn webp_diagnostic(rc: i64) -> const u8[:] {
+inline fn webp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_riff_webp_header"; }
     if rc == 2 { return "riff_size_exceeds_input"; }
@@ -22,11 +22,11 @@ fn webp_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn make_vp8x_fixture(width: i64, height: i64, alpha: bool, anim: bool, inflate_riff: bool) -> u8[>..] {
+inline fn make_vp8x_fixture(width: i64, height: i64, alpha: bool, anim: bool, inflate_riff: bool) -> u8[>..] {
     return image_webp_core::make_vp8x(width, height, alpha, anim, inflate_riff);
 }
 
-fn decode_webp(data: const u8[:]) -> WebpInfo {
+inline fn decode_webp(data: const u8[:]) -> WebpInfo {
     if data.len < 20 || !image_webp_core::eq4(data, 0, 82, 73, 70, 70) || !image_webp_core::eq4(data, 8, 87, 69, 66, 80) {
         return WebpInfo { ok: false, rc: 1, .. };
     }
@@ -45,8 +45,8 @@ fn decode_webp(data: const u8[:]) -> WebpInfo {
         if w <= 0 || h <= 0 || w > 16383 || h > 16383 {
             return WebpInfo { ok: false, rc: 4, .. };
         }
-        let alpha = ((flags / 16) % 2) == 1;
-        let anim = ((flags / 2) % 2) == 1;
+        let alpha = ((flags >> 4) & 1) == 1;
+        let anim = ((flags >> 1) & 1) == 1;
         return WebpInfo {
             ok:        true,
             rc:        0,
